@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-151749-5B56-mathar-a108958-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, let $a(n)$ denote the number of unordered pairs of distinct binary words of length $n$ having the same number of ones. Equivalently,\n\n$$a(n)=\\sum_{k=0}^{n}\\binom{\\binom nk}{2}.$$\n\nProve R. J. Mathar’s recurrence for OEIS A108958 for every integer $n\\ge 2$.\n\n$$n(n-2)a(n)+2(-3n^2+7n-3)a(n-1)+4(n-1)(2n-3)a(n-2)=0.$$",
+          "title": "Mathar’s recurrence conjecture for the equal-weight binary word pair sequence OEIS A108958",
+          "value": "The recurrence gives a polynomial-coefficient relation between three successive counts of equal-weight binary word pairs. For indices $n\\ge 3$, it determines each count from the preceding two."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，令 $a(n)$ 表示长度为 $n$、所含的 1 的个数相同的两个不同二进制词组成的无序对的数量。等价地，\n\n$$a(n)=\\sum_{k=0}^{n}\\binom{\\binom nk}{2}.$$\n\n证明 R. J. Mathar 为 OEIS A108958 提出的递推式对每个整数 $n\\ge 2$ 成立。\n\n$$n(n-2)a(n)+2(-3n^2+7n-3)a(n-1)+4(n-1)(2n-3)a(n-2)=0.$$",
+          "title": "Mathar 关于 OEIS A108958 等重量二进制词对计数的递推猜想",
+          "value": "该递推式给出了等重量二进制词对计数数列中三个连续项之间的多项式系数关系。当 $n\\ge 3$ 时，可由前两项唯一确定当前项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "OEIS A108958, FORMULA, R. J. Mathar’s April 4, 2012 recurrence. The first FORMULA line defines the sequence. The Trureturing problem archive quotes the conjecture and identifies revision 77 (November 5, 2025). The supplied current HTML labels the same formula “D-finite with recurrence”.",
+        "path": "README.md",
+        "prior_credit": "Jeffrey Shallit authored the OEIS sequence entry. R. J. Mathar contributed the recurrence on April 4, 2012. Vladeta Jovovic contributed its closed form on July 24, 2005. Trureturing later proved the full recurrence for all indices $n\\ge 2$ in D5.S3.Combinatorics.ZeroQuantumPairsRecurrence.result, at the fixed revision.",
+        "revision": "198e99f1f0ae0f9cd55340821981a95e13d21945",
+        "sha256": "ac1022a969d1c6e204feae478e42f4254bd032b7de3468c19d589ce102aeff93"
+      },
+      "state": "preparing",
+      "target_digest": "a8c75b57c11dda95589305ff34923121daf4f33d4b9560aecfe18360fb0eb49a"
+    }
+  }
 }

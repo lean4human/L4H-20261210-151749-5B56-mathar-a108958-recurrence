@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $n$, let $a(n)$ denote the number of unordered pairs of distinct binary words of length $n$ having the same number of ones. Equivalently,\n\n$$a(n)=\\sum_{k=0}^{n}\\binom{\\binom nk}{2}.$$",
+      "id": "counting-definition",
+      "lean_fragment": "def matharA108958 (n : ℕ) : ℕ :=\n  ∑ k ∈ range (n + 1), (n.choose k).choose 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence is defined by the displayed finite binomial sum for all $n\\in\\mathbb N$, including $a(0)=0$. The recurrence is asserted for $n\\ge 2$, with integer coefficients and arithmetic.",
+      "id": "domain-and-zero-index",
+      "lean_fragment": "def matharA108958 (n : ℕ) : ℕ :=\n  ∑ k ∈ range (n + 1), (n.choose k).choose 2\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    (n : ℤ) * (n - 2) * matharA108958 n +\n      2 * (-3 * n ^ 2 + 7 * n - 3) * matharA108958 (n - 1) +\n      4 * (n - 1) * (2 * n - 3) * matharA108958 (n - 2) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove R. J. Mathar’s recurrence for OEIS A108958 for every integer $n\\ge 2$.",
+      "id": "recurrence-quantification-and-direction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$n(n-2)a(n)+2(-3n^2+7n-3)a(n-1)+4(n-1)(2n-3)a(n-2)=0.$$",
+      "id": "recurrence-equality",
+      "lean_fragment": "    (n : ℤ) * (n - 2) * matharA108958 n +\n      2 * (-3 * n ^ 2 + 7 * n - 3) * matharA108958 (n - 1) +\n      4 * (n - 1) * (2 * n - 3) * matharA108958 (n - 2) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-198e99f1f0ae0f9cd55340821981a95e13d21945",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the count by the finite double-binomial sum and states the signed integer recurrence at every natural index from two onward. The fixed Trureturing result proves precisely that statement.",
+      "credit": "Jeffrey Shallit authored the OEIS entry, R. J. Mathar contributed the recurrence on April 4, 2012, and Vladeta Jovovic contributed the earlier closed form. Trureturing proved the full recurrence.",
+      "motivation": "The sequence groups binary words by the number of ones. Mathar’s recurrence relates the resulting equal-weight pair counts at three consecutive lengths.",
+      "statement": "For each nonnegative integer $n$, let $a(n)$ denote the number of unordered pairs of distinct binary words of length $n$ having the same number of ones. Equivalently,\n\n$$a(n)=\\sum_{k=0}^{n}\\binom{\\binom nk}{2}.$$\n\nProve R. J. Mathar’s recurrence for OEIS A108958 for every integer $n\\ge 2$.\n\n$$n(n-2)a(n)+2(-3n^2+7n-3)a(n-1)+4(n-1)(2n-3)a(n-2)=0.$$",
+      "title": "Mathar’s recurrence conjecture for the equal-weight binary word pair sequence OEIS A108958"
+    },
+    "zh": {
+      "contribution": "Lean 以有限嵌套二项式系数和定义计数，要求每个至少为二的自然数索引满足整数递推等式。Trureturing 的固定声明证明这一完整命题。",
+      "credit": "Jeffrey Shallit 撰写了 OEIS 条目，R. J. Mathar 于 2012 年 4 月 4 日贡献递推式，Vladeta Jovovic 更早给出闭式，Trureturing 后来证明了完整递推式。",
+      "motivation": "按所含的 1 的个数对二进制词分类，可计数等重量的不同词所成的无序对。Mathar 的递推式把三个相邻长度的计数联系起来。",
+      "statement": "对每个非负整数 $n$，令 $a(n)$ 表示长度为 $n$、所含的 1 的个数相同的两个不同二进制词组成的无序对的数量。等价地，\n\n$$a(n)=\\sum_{k=0}^{n}\\binom{\\binom nk}{2}.$$\n\n证明 R. J. Mathar 为 OEIS A108958 提出的递推式对每个整数 $n\\ge 2$ 成立。\n\n$$n(n-2)a(n)+2(-3n^2+7n-3)a(n-1)+4(n-1)(2n-3)a(n-2)=0.$$",
+      "title": "Mathar 关于 OEIS A108958 等重量二进制词对计数的递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-151749-5B56-mathar-a108958-recurrence",
+  "review_scope": {
+    "boundary_cases": "The defining sum gives a(0) = a(1) = 0. The a(n − 2) term is defined at the first asserted index n = 2, where the coefficient of a(n) vanishes.",
+    "correspondence": {
+      "conclusion": "The target asserts the signed polynomial-coefficient identity with the same three coefficients and lagged counts, in the positive direction.",
+      "correspondence": "Renaming the count in the fixed Trureturing claim yields the frozen Lean target. Both language versions state the same range, definition and identity.",
+      "definitions": "The Lean sum ranges through all weights k from zero to n and chooses two words from each weight class of size n choose k.",
+      "hypotheses": "The count is defined for every natural index and includes the zero value at index zero. The only guard for the recurrence is n ≥ 2.",
+      "reviewer": "site-review-nqmUz-55AXwfpXWTWK3rRn7sw4U62qFl9TrEjYTjIkw",
+      "scope": "The single selected historical conjecture is the three-term recurrence. The OEIS entry’s alternate forms, descriptions and examples supply context.",
+      "source_statement": "The frozen manuscript asks for the OEIS A108958 recurrence attributed to R. J. Mathar in FORMULA, as historically quoted in the Trureturing archive."
+    },
+    "dependencies": "The target uses Mathlib, Finset.range and natural binomial coefficients. The separate reference solution unfolds the target definitions and invokes the fixed Trureturing result.",
+    "domains": "The length, binomial arguments, sum and count are natural numbers. The recurrence combines these counts using integer coefficients and equality in the integers.",
+    "nonvacuity": "The sequence is fixed by a definition and the guarded range starts with n = 2. The identity applies at every larger index, with a nonzero leading coefficient for n ≥ 3.",
+    "preparer": "site-publication-198e99f1f0ae0f9cd55340821981a95e13d21945",
+    "reviewer": "site-review-nqmUz-55AXwfpXWTWK3rRn7sw4U62qFl9TrEjYTjIkw",
+    "source_sha256": "ac1022a969d1c6e204feae478e42f4254bd032b7de3468c19d589ce102aeff93",
+    "target_digest": "a8c75b57c11dda95589305ff34923121daf4f33d4b9560aecfe18360fb0eb49a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "OEIS A108958, FORMULA, R. J. Mathar’s April 4, 2012 recurrence. The first FORMULA line defines the sequence. The Trureturing problem archive quotes the conjecture and identifies revision 77 (November 5, 2025). The supplied current HTML labels the same formula “D-finite with recurrence”.",
+    "path": "README.md",
+    "prior_credit": "Jeffrey Shallit authored the OEIS sequence entry. R. J. Mathar contributed the recurrence on April 4, 2012. Vladeta Jovovic contributed its closed form on July 24, 2005. Trureturing later proved the full recurrence for all indices $n\\ge 2$ in D5.S3.Combinatorics.ZeroQuantumPairsRecurrence.result, at the fixed revision.",
+    "revision": "198e99f1f0ae0f9cd55340821981a95e13d21945",
+    "sha256": "ac1022a969d1c6e204feae478e42f4254bd032b7de3468c19d589ce102aeff93"
+  },
+  "source_digest": "ac1022a969d1c6e204feae478e42f4254bd032b7de3468c19d589ce102aeff93",
+  "sources": {
+    "README.md": {
+      "sha256": "ac1022a969d1c6e204feae478e42f4254bd032b7de3468c19d589ce102aeff93"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\ndef matharA108958 (n : ℕ) : ℕ :=\n  ∑ k ∈ range (n + 1), (n.choose k).choose 2\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    (n : ℤ) * (n - 2) * matharA108958 n +\n      2 * (-3 * n ^ 2 + 7 * n - 3) * matharA108958 (n - 1) +\n      4 * (n - 1) * (2 * n - 3) * matharA108958 (n - 2) = 0\n",
+    "state": "preparing",
+    "target_digest": "a8c75b57c11dda95589305ff34923121daf4f33d4b9560aecfe18360fb0eb49a"
+  },
+  "target_id": "proposition"
+}

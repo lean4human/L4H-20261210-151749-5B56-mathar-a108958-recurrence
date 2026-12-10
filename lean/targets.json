@@ -24,6 +24,30 @@
           "value": "该递推式给出了等重量二进制词对计数数列中三个连续项之间的多项式系数关系。当 $n\\ge 3$ 时，可由前两项唯一确定当前项。"
         }
       },
+      "review": {
+        "boundary_cases": "The defining sum gives a(0) = a(1) = 0. The a(n − 2) term is defined at the first asserted index n = 2, where the coefficient of a(n) vanishes.",
+        "correspondence": {
+          "conclusion": "The target asserts the signed polynomial-coefficient identity with the same three coefficients and lagged counts, in the positive direction.",
+          "correspondence": "Renaming the count in the fixed Trureturing claim yields the frozen Lean target. Both language versions state the same range, definition and identity.",
+          "definitions": "The Lean sum ranges through all weights k from zero to n and chooses two words from each weight class of size n choose k.",
+          "hypotheses": "The count is defined for every natural index and includes the zero value at index zero. The only guard for the recurrence is n ≥ 2.",
+          "reviewer": "site-review-nqmUz-55AXwfpXWTWK3rRn7sw4U62qFl9TrEjYTjIkw",
+          "scope": "The single selected historical conjecture is the three-term recurrence. The OEIS entry’s alternate forms, descriptions and examples supply context.",
+          "source_statement": "The frozen manuscript asks for the OEIS A108958 recurrence attributed to R. J. Mathar in FORMULA, as historically quoted in the Trureturing archive."
+        },
+        "dependencies": "The target uses Mathlib, Finset.range and natural binomial coefficients. The separate reference solution unfolds the target definitions and invokes the fixed Trureturing result.",
+        "domains": "The length, binomial arguments, sum and count are natural numbers. The recurrence combines these counts using integer coefficients and equality in the integers.",
+        "evidence": {
+          "audit_sha256": "29052e7ec17aa3c5410053a520fed9b0ef1f2bb2b23d7f86d048a801e9cad161",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ae07a580a1d5e63028d35485aa241d5f6606a246d9174f73647f9a6b1d808275"
+        },
+        "nonvacuity": "The sequence is fixed by a definition and the guarded range starts with n = 2. The identity applies at every larger index, with a nonzero leading coefficient for n ≥ 3.",
+        "preparer": "site-publication-198e99f1f0ae0f9cd55340821981a95e13d21945",
+        "reviewer": "site-review-nqmUz-55AXwfpXWTWK3rRn7sw4U62qFl9TrEjYTjIkw",
+        "source_sha256": "ac1022a969d1c6e204feae478e42f4254bd032b7de3468c19d589ce102aeff93",
+        "target_digest": "a8c75b57c11dda95589305ff34923121daf4f33d4b9560aecfe18360fb0eb49a"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "198e99f1f0ae0f9cd55340821981a95e13d21945",
         "sha256": "ac1022a969d1c6e204feae478e42f4254bd032b7de3468c19d589ce102aeff93"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a8c75b57c11dda95589305ff34923121daf4f33d4b9560aecfe18360fb0eb49a"
     }
   }

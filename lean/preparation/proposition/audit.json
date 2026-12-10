@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For length zero the single class contains the empty word alone and contributes zero. The extreme weights at any length each have one word and contribute zero.",
+      "clause": "counting-definition",
+      "conclusion": "The double binomial coefficient counts pairs within one class. Finset.range (n + 1) includes k = n, so the Lean sum counts all the classes in the source formula.",
+      "definitions": "For weight k there are n choose k words, since choosing the positions of the ones determines a word. Choosing two from that group counts each unordered distinct pair once.",
+      "dependencies": "The formal target uses the Mathlib definitions of natural binomial coefficients and finite sums. The word-counting interpretation explains the displayed definition.",
+      "hypotheses": "The count uses binary words of a common length with a common number of ones. Equality of weight is encoded by taking both words from one weight class before summing.",
+      "nonvacuity": "A108958 is a concrete sequence. At length two the words 01 and 10 give one unordered pair, and the other two weight classes contribute zero.",
+      "quantifiers": "The definition assigns a count to every nonnegative length n. The Lean input n : ℕ has precisely that domain and the sum ranges over each weight k from 0 to n.",
+      "scope_and_credit": "OEIS A108958 supplies the counting description and the finite sum. Jeffrey Shallit is the entry author and R. J. Mathar contributed the recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "OEIS lists offset 1,3. The first FORMULA line still evaluates at n = 0, and the archived Issue #10598 explicitly includes this value as required by the n = 2 instance.",
+      "clause": "domain-and-zero-index",
+      "conclusion": "The recurrence uses signed arithmetic on the natural-valued counts. With n ≥ 2, the Lean natural arguments n - 1 and n - 2 agree with the ordinary lagged indices.",
+      "definitions": "The natural-valued sum gives a(0) = 0 because its only term is choose(choose(0,0),2) = choose(1,2) = 0. The base value follows directly from the same definition.",
+      "dependencies": "The value at zero relies on the finite range and the natural binomial convention. The recurrence uses the integer coercion visible at the leading factor.",
+      "hypotheses": "The assumption n ≥ 2 applies to the recurrence and keeps both lagged indices in the natural numbers. The definition of a has the full natural-number domain.",
+      "nonvacuity": "The guard is satisfied at the natural index two. The index zero remains part of the defined sequence and is used by the term a(n - 2) at this first instance.",
+      "quantifiers": "The count is defined for all n in the natural numbers, including zero. The recurrence clause quantifies over the natural numbers with the inclusive lower bound two.",
+      "scope_and_credit": "The frozen assumptions follow the scope recorded under Problem in the Trureturing archive and its Issue #10598 coordinate. Mathar is credited for the recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound is inclusive and therefore covers n = 2. At this index the first coefficient is zero and a(1) and a(0) are the two lower terms.",
+      "clause": "recurrence-quantification-and-direction",
+      "conclusion": "The source calls for a proof of the stated identity. The Lean definition is the positive proposition with the identity as its consequent, and the submission uses wishpool_solution.",
+      "definitions": "The referenced recurrence is the three-term identity for the specific function matharA108958 defined by the finite binomial sum in the same target.",
+      "dependencies": "The implication belongs to the mathematical statement of the target. The separate solution appeals to the fixed Trureturing theorem after unfolding the two definitions.",
+      "hypotheses": "The universal identity uses only the lower-bound guard on n. The sequence has already been fixed by its definition and no additional initial-value premise is required.",
+      "nonvacuity": "The guard holds for n = 2 and every larger natural index. The proposition asserts equality for the designated count throughout that full range.",
+      "quantifiers": "Every integer n ≥ 2 is included. Such integers are precisely the natural-number indices satisfying 2 ≤ n, as in the binder and implication of the Lean proposition.",
+      "scope_and_credit": "The Trureturing archive records version 77 of OEIS A108958 as conjectural on November 5, 2025. The later OEIS copy retains the recurrence under Mathar’s name.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the coefficients are zero, minus two and four, respectively. The remaining values a(1) and a(0) are both zero by the binomial definition.",
+      "clause": "recurrence-equality",
+      "conclusion": "All three terms appear with the source signs, multipliers, exponent and lag order. Their sum is asserted equal to zero in the integer-valued expression.",
+      "definitions": "The three factors multiplying a(n), a(n − 1), and a(n − 2) are respectively n(n − 2), 2(−3n² + 7n − 3), and 4(n − 1)(2n − 3).",
+      "dependencies": "The frozen identity uses Mathlib arithmetic and the preceding count. The published Trureturing result has the matching specialized statement at the cited fixed commit.",
+      "hypotheses": "The finite sum fixes each count and n ≥ 2 makes the two subtracted indices valid. The integer context permits a negative middle coefficient.",
+      "nonvacuity": "Although n = 2 is degenerate in the leading coefficient, for every n ≥ 3 this coefficient is positive and the displayed equation determines the next value from the previous two.",
+      "quantifiers": "The displayed identity is the consequent of the binder immediately above the Lean fragment. It holds for every natural index satisfying the same n ≥ 2 guard.",
+      "scope_and_credit": "Mathar’s April 4, 2012 FORMULA line gives this exact equality. The fixed Trureturing result proves the whole identity in the same direction for every allowed index.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ae07a580a1d5e63028d35485aa241d5f6606a246d9174f73647f9a6b1d808275",
+  "repository": "lean4human/L4H-20261210-151749-5B56-mathar-a108958-recurrence",
+  "reviewer_operation": "site-review-nqmUz-55AXwfpXWTWK3rRn7sw4U62qFl9TrEjYTjIkw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact frozen excerpts cover the counting meaning and binomial-sum definition, the full natural domain with a(0) = 0, the lower bound and positive proof direction, and the complete signed integer equality. The OEIS entry’s definition and attributed formula and the archive’s historical quotation with the Issue #10598 scope agree with these clauses. The other OEIS formulas, descriptions and examples are stated material and pose no additional independent question.",
+  "source_digest": "ac1022a969d1c6e204feae478e42f4254bd032b7de3468c19d589ce102aeff93",
+  "target_id": "proposition"
+}
